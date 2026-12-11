@@ -1,5 +1,6 @@
 package com.example.meepmeeptesting;
 
+import com.acmerobotics.roadrunner.Action;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.example.meepmeeptesting.DINOHACKERCONFIG.ColorSchemeOrangeLight;
@@ -74,7 +75,7 @@ public class MeepMeepTesting {
                 .setTangent(Math.toRadians(90))
                 .lineToY(62)
                 .setTangent(Math.toRadians(0))
-                //.strafeTo(new Vector2d(-55,62))
+
                 .lineToX(-62)
                 .waitSeconds(3)
                 .lineToX(-55)

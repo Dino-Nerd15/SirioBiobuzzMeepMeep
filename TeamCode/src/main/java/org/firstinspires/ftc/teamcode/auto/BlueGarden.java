@@ -130,7 +130,12 @@ public class BlueGarden extends LinearOpMode {
 
 
         Pose2d beginPose = new Pose2d (new Vector2d(-62, 8), (Math.toRadians(0)));
+        Pose2d secondaryPose = new Pose2d (new Vector2d(-55, 62), (Math.toRadians(0)));
+        Pose2d tertiaryPose = new Pose2d (new Vector2d(-40, 62), (Math.toRadians(90)));
+
         MecanumDrive drive = new MecanumDrive(hardwareMap, beginPose);
+        MecanumDrive drive2 = new MecanumDrive(hardwareMap, secondaryPose);
+        MecanumDrive drive3 = new MecanumDrive(hardwareMap, tertiaryPose);
         //MecanumDrive drive = new MecanumDrive(hardwareMap, new Pose2d(0, 0, 0));
 
 
@@ -218,13 +223,19 @@ public class BlueGarden extends LinearOpMode {
                 .lineToX(-55)
                 .setTangent(Math.toRadians(90))
                 .lineToY(62)
+                .build();
+
+        Action Intake = drive2.actionBuilder(secondaryPose)
                 .setTangent(Math.toRadians(0))
                 .lineToX(-62)
                 .stopAndAdd(new Intake())
+                .waitSeconds(3)
                 //Intake garden
 
                 .lineToX(-40)
-                .setTangent(Math.toRadians(90))
+                .build();
+
+        Action TravelShoot = drive3.actionBuilder(tertiaryPose)
                 .lineToY(40)
                 .turnTo(Math.toRadians(180))
                 .setTangent(Math.toRadians(0))
@@ -245,6 +256,6 @@ public class BlueGarden extends LinearOpMode {
 
 
                 .build();
-        Actions.runBlocking(new SequentialAction(path));
+        Actions.runBlocking(new SequentialAction(path, Intake, TravelShoot));
 
         }}

@@ -38,8 +38,8 @@ public class Albertorta extends OpMode {
     CRServo flower;
 
 
-    public static double RPM_POLLEN = 3980;
-    public static double RPM_NECTAR = 4000;
+    public static double RPM_POLLEN = 4200;
+    public static double RPM_NECTAR = 4500;
 
     final double TICKS_POR_REV = 28;
     final double RPM_MAX_MOTOR = 6000;
@@ -47,13 +47,13 @@ public class Albertorta extends OpMode {
     // PIDF Shooter POLLEN
     public static double kP_POLLEN = 10.0;
     public static double kI_POLLEN = 0.0;
-    public static double kD_POLLEN = 0.0;
+    public static double kD_POLLEN = 0.1;
     public static double kF_POLLEN = 11.70; // Base: 32767.0 / (6000 * 28 / 60)
 
     // PIDF Shooter NECTAR
     public static double kP_NECTAR = 10.0;
     public static double kI_NECTAR = 0.0;
-    public static double kD_NECTAR = 0.0;
+    public static double kD_NECTAR = 0.1;
     public static double kF_NECTAR = 11.70; // Base: 32767.0 / (6000 * 28 / 60)
 
 
@@ -183,13 +183,14 @@ public class Albertorta extends OpMode {
             LB.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             RF.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             RB.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            Encoder=false;
 
         } else if ((gamepad1.backWasPressed()) && (Encoder=false)) {
             LF.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             LB.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             RF.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             RB.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-
+            Encoder=true;
 
             LF.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             LB.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -262,62 +263,44 @@ public class Albertorta extends OpMode {
 
 
         // Pollen
-        if (gamepad2.bWasPressed()){
+        if (gamepad2.bWasPressed()) {
             shootReset.reset();
         }
-        if(gamepad2.b){
+        if (gamepad2.b) {
             shooterPollen.setVelocity(velPollen);
-            if (shootReset.seconds() >= 2.85){
-                intake.setVelocity(312*26);
-            }
-        }
-        else {
+        } else if (gamepad2.a) {
+            shooterPollen.setPower(-0.3);
+        } else {
             shooterPollen.setPower(0);
         }
 
-
-
-//Nectar
-        if(gamepad2.yWasPressed()){
+        if (gamepad2.yWasPressed()) {
             shootReset.reset();
         }
-        if (gamepad2.y){
+        if (gamepad2.y) {
             shooterNectar.setVelocity(velNectar);
-            if (shootReset.seconds()>=2.85){
-                intake.setVelocity(312*26);
-            }
+        } else if (gamepad2.x) {
+            shooterNectar.setPower(-0.5);
+        } else {
+            shooterNectar.setPower(0);
         }
-        else {
-            shooterNectar.setPower(0);}
 
+        boolean disparando = gamepad2.b || gamepad2.y;
 
-//Nectar
-        if(gamepad2.yWasPressed()){
-            shootReset.reset();
-        }
-        if (gamepad2.y){
-            shooterNectar.setVelocity(velNectar);
-            if (shootReset.seconds()>=2.85){
-                intake.setVelocity(312*26);
-            }
-        }
-        else {
-            shooterNectar.setPower(0);}
+        if (gamepad2.dpad_down) {
 
-
-
-
-        if (gamepad2.dpad_down){
             intake.setPower(-1);
-        }
-        else if ((gamepad2.dpad_up && shootReset.seconds() >= 2.85) ){
+            shootReset.reset();
+        } else if (gamepad2.dpad_up) {
             intake.setVelocity(312 * 26);
-        }
-        else {
+            shootReset.reset();
+        } else if (disparando && shootReset.seconds() >= 2.85) {
+            intake.setVelocity(312 * 26);
+        } else {
             intake.setPower(0);
         }
 
-        if (gamepad2.a){
+        if (gamepad2.right_bumper){
             flower.setPower(1);
         }
         else {

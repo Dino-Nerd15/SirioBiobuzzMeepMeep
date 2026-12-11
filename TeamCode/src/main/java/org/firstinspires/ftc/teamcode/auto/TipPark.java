@@ -49,14 +49,15 @@ public class TipPark extends LinearOpMode {
     DcMotorEx intake;
 
 
-    double RPM_POLLEN = 4800;
+    double RPM_POLLEN = 3900;
     double RPM_NECTAR = 5500;
 
     double CARGA_SHOOT = 2.85;
     double velintake = 312 * 26;
 
-
     double kP = 10.0;
+
+
 
     double TOLERANCIA_TICKS = 25;
 
@@ -77,7 +78,7 @@ public class TipPark extends LinearOpMode {
     }
     void rpmMotor(DcMotorEx motor){
         double maxTicks = rpmATicks(RPM_MAX_MOTOR);
-        motor.setVelocityPIDFCoefficients(kP, 0 , 0, 32767.0/maxTicks);
+        motor.setVelocityPIDFCoefficients(kP, 0 , 0.1, 32767.0/maxTicks);
 
     }
 
@@ -173,7 +174,7 @@ public class TipPark extends LinearOpMode {
                 if (shootReset.seconds()>=2.85){
                     intake.setVelocity(312*26);
                 }
-                if (shootReset.seconds()>=7){
+                if (shootReset.seconds()>=8){
                     intake.setVelocity(0);
                     shooterPollen.setVelocity(0);
                 }
@@ -217,7 +218,7 @@ public class TipPark extends LinearOpMode {
                 .stopAndAdd(new ShootP())
                 .waitSeconds(3)
                 .stopAndAdd(new Intake())
-                .waitSeconds(2)
+                .waitSeconds(3)
                 .stopAndAdd(new StopShootP())
                 .stopAndAdd(new StopIntake())
                 //Parquear
