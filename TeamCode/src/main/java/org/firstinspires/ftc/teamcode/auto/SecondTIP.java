@@ -41,7 +41,7 @@ public class SecondTIP extends LinearOpMode {
     DcMotorEx intake;
 
 
-    double RPM_POLLEN = 4300;
+    double RPM_POLLEN = 4225.;
     double RPM_NECTAR = 5500;
 
     double CARGA_SHOOT = 2.85;
@@ -132,7 +132,7 @@ public class SecondTIP extends LinearOpMode {
         //RB.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
 
-        Pose2d beginPose = new Pose2d (new Vector2d(62, -8), (Math.toRadians(0)));
+        Pose2d beginPose = new Pose2d (new Vector2d(62, 8), (Math.toRadians(180)));
         MecanumDrive drive = new MecanumDrive(hardwareMap, beginPose);
         //MecanumDrive drive = new MecanumDrive(hardwareMap, new Pose2d(0, 0, 0));
 
@@ -201,9 +201,9 @@ public class SecondTIP extends LinearOpMode {
 
         Action path = drive.actionBuilder(beginPose)
                 //Alinear
-                .lineToX(60)
+                //.lineToX(60)
                 //esperar
-                .waitSeconds(10)
+                .waitSeconds(13)
                 //Disparar pollen
                 .stopAndAdd(new ShootP())
                 .waitSeconds(3)

@@ -43,7 +43,7 @@ public class Albertorta extends OpMode {
 
 
     public static double RPM_POLLEN = 4150;
-    public static double RPM_NECTAR = 4600;
+    public static double RPM_NECTAR = 4400;
 
     final double TICKS_POR_REV = 28;
     final double RPM_MAX_MOTOR = 6000;
@@ -308,7 +308,7 @@ public class Albertorta extends OpMode {
         if (gamepad2.y) {
             shooterNectar.setVelocity(velNectar);
         } else if (gamepad2.x) {
-            shooterNectar.setPower(-0.5);
+            shooterNectar.setPower(-0.6);
         } else {
             shooterNectar.setPower(0);
         }

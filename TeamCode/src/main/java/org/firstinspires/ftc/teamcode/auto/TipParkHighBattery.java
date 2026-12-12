@@ -4,35 +4,27 @@ import androidx.annotation.NonNull;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
-import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
 import com.acmerobotics.roadrunner.Arclength;
 import com.acmerobotics.roadrunner.InstantFunction;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.Pose2dDual;
 import com.acmerobotics.roadrunner.PosePath;
-import com.acmerobotics.roadrunner.PoseVelocity2d;
 import com.acmerobotics.roadrunner.SequentialAction;
-import com.acmerobotics.roadrunner.Trajectory;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.VelConstraint;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.PIDCoefficients;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.Drawing;
 import org.firstinspires.ftc.teamcode.MecanumDrive;
-import org.firstinspires.ftc.teamcode.TankDrive;
-import org.firstinspires.ftc.teamcode.tuning.TuningOpModes;
 
-@Autonomous (name = "TipPark")
-public class TipPark extends LinearOpMode {
+@Autonomous (name = "TipParkHighBattery")
+public class TipParkHighBattery extends LinearOpMode {
 
 
 
@@ -49,7 +41,7 @@ public class TipPark extends LinearOpMode {
     DcMotorEx intake;
 
 
-    double RPM_POLLEN = 4525;
+    double RPM_POLLEN = 4175;
     double RPM_NECTAR = 5500;
 
     double CARGA_SHOOT = 2.85;
@@ -213,7 +205,7 @@ public class TipPark extends LinearOpMode {
 
         Action path = drive.actionBuilder(beginPose)
                 //Alinear
-                .lineToX(-60)
+                //.lineToX(-60)
                 //Disparar pollen
                 .stopAndAdd(new ShootP())
                 .waitSeconds(3)

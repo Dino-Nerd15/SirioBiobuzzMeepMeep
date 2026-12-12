@@ -23,7 +23,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.MecanumDrive;
 
-@Autonomous (name = "TipPark")
+@Autonomous (name = "JustPark")
 public class JustPark extends LinearOpMode {
 
 
@@ -133,10 +133,10 @@ public class JustPark extends LinearOpMode {
         //RB.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
 
-        Pose2d beginPose = new Pose2d (new Vector2d(-62, 60), (Math.toRadians(90)));
-        Pose2d secundaryPose = new Pose2d (new Vector2d(-55, 55), (Math.toRadians(0)));
+        Pose2d beginPose = new Pose2d (new Vector2d(62, 60), (Math.toRadians(0)));
+        //Pose2d secundaryPose = new Pose2d (new Vector2d(-55, 55), (Math.toRadians(0)));
         MecanumDrive drive = new MecanumDrive(hardwareMap, beginPose);
-        MecanumDrive drive2 = new MecanumDrive(hardwareMap, secundaryPose);
+        //MecanumDrive drive2 = new MecanumDrive(hardwareMap, secundaryPose);
 
         //MecanumDrive drive = new MecanumDrive(hardwareMap, new Pose2d(0, 0, 0));
 
@@ -205,8 +205,8 @@ public class JustPark extends LinearOpMode {
 
         Action path = drive.actionBuilder(beginPose)
                 //Alinear
-                .setTangent(Math.toRadians(0))
-                .lineToX(38)
+                //.setTangent(Math.toRadians(0))
+                .lineToX(41)
                 .waitSeconds(1)
                 .build();
         Actions.runBlocking(new SequentialAction(path));

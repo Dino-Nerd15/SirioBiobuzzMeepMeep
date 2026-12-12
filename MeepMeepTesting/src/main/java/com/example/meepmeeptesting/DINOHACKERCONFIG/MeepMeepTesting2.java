@@ -38,18 +38,19 @@ public class MeepMeepTesting2 {
                 .setConstraints(60, 60, Math.toRadians(180), Math.toRadians(180), 15)
                 .build();
 
+
         myBot.runAction(myBot.getDrive().actionBuilder
                 //BLUE ALLIANCE INIT POS
                         //near flower to intake in garden
                         //(new Pose2d(-34, 56, (Math.toRadians(180))))
                         //near flower to shootblue1fromflower
-                        (new Pose2d(62, 60, (Math.toRadians(90))))
+                        (new Pose2d(62, 60, (Math.toRadians(0))))
                         //GARDEN
 
                 //Just park
 
                         .setTangent(Math.toRadians(0))
-                        .lineToX(38)
+                        .lineToX(41)
                         .waitSeconds(1)
 
 
