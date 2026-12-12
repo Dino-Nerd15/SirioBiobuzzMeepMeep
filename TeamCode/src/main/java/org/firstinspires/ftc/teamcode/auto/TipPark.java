@@ -49,7 +49,7 @@ public class TipPark extends LinearOpMode {
     DcMotorEx intake;
 
 
-    double RPM_POLLEN = 3900;
+    double RPM_POLLEN = 4525;
     double RPM_NECTAR = 5500;
 
     double CARGA_SHOOT = 2.85;
@@ -223,7 +223,7 @@ public class TipPark extends LinearOpMode {
                 .stopAndAdd(new StopIntake())
                 //Parquear
                 .setTangent(Math.toRadians(0))
-                .lineToX(-55)
+                .lineToX(-52)
                 .setTangent(Math.toRadians(90))
                 .lineToY(55)
                 .build();

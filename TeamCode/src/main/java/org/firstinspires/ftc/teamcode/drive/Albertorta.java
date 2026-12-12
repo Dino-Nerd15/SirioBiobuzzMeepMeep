@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
@@ -35,11 +36,14 @@ public class Albertorta extends OpMode {
     DcMotorEx shooterPollen;
     DcMotorEx shooterNectar;
     DcMotorEx intake;
-    CRServo flower;
+    Servo Flower;
+
+    boolean Ramppos = false;
+    boolean flowerAbierta = false;
 
 
-    public static double RPM_POLLEN = 4200;
-    public static double RPM_NECTAR = 4500;
+    public static double RPM_POLLEN = 4150;
+    public static double RPM_NECTAR = 4600;
 
     final double TICKS_POR_REV = 28;
     final double RPM_MAX_MOTOR = 6000;
@@ -58,7 +62,7 @@ public class Albertorta extends OpMode {
 
 
     ElapsedTime shootReset=new ElapsedTime();
-
+    ElapsedTime Flowertime=new ElapsedTime();
 
     //Definir Variables
 
@@ -98,6 +102,15 @@ public class Albertorta extends OpMode {
         motor.setVelocityPIDFCoefficients(p, i, d, f);
     }
 
+
+
+    boolean IntakeblockbyShooter=true;//Bloqueo del intake al preshootear
+
+
+
+
+
+
     @Override
     public void init() {
 
@@ -115,7 +128,7 @@ public class Albertorta extends OpMode {
         shooterPollen=hardwareMap.get(DcMotorEx.class,"shooterPollen");
         shooterNectar=hardwareMap.get(DcMotorEx.class,"shooterNectar");
         intake=hardwareMap.get(DcMotorEx.class,"intake");
-        flower=hardwareMap.get(CRServo.class,"flower");
+        Flower=hardwareMap.get(Servo.class,"Flower");
 
 
         //Invertir izq
@@ -169,13 +182,21 @@ public class Albertorta extends OpMode {
 
         shootReset.reset();
 
+        Flower.setPosition(0);
+        Flowertime.reset();
+
+
+
+
     }
 
 
+
+
+//--------------------------------------------------------------------------------------------------
     @Override
     public void loop(){
-
-
+        //Chassis
         if ((gamepad1.backWasPressed()) && (Encoder=true)) {
 
 
@@ -256,7 +277,12 @@ public class Albertorta extends OpMode {
 
 
 
+
+
+
+//-------------------------------------------------------------------------------------------------
         //Mecanismos
+        //RPMShooters
         double velPollen = rpmATicks(RPM_POLLEN);
         double velNectar = rpmATicks(RPM_NECTAR);
 
@@ -274,6 +300,8 @@ public class Albertorta extends OpMode {
             shooterPollen.setPower(0);
         }
 
+
+        //Nectar
         if (gamepad2.yWasPressed()) {
             shootReset.reset();
         }
@@ -285,27 +313,113 @@ public class Albertorta extends OpMode {
             shooterNectar.setPower(0);
         }
 
+
+
+
+
         boolean disparando = gamepad2.b || gamepad2.y;
 
-        if (gamepad2.dpad_down) {
+
+        //Intake
+
+        //Activate/desactivate Intake blocker for PreShoot
+        if(gamepad2.right_trigger_pressed&&gamepad2.left_trigger_pressed){
+            if (IntakeblockbyShooter==true){
+           IntakeblockbyShooter=false;
+        } else if (IntakeblockbyShooter==false) {
+            IntakeblockbyShooter=true;
+        }}
+
+
+        if (gamepad2.dpad_down) {//Reversa
 
             intake.setPower(-1);
             shootReset.reset();
-        } else if (gamepad2.dpad_up) {
+
+        } else if (gamepad2.dpad_up&&IntakeblockbyShooter==false) {//Intake normal y libre
             intake.setVelocity(312 * 26);
             shootReset.reset();
-        } else if (disparando && shootReset.seconds() >= 2.85) {
+
+        }else if (gamepad2.dpad_up&&IntakeblockbyShooter==true){//Intake con block activado
+            if (shootReset.seconds() >= 2.85){//Preshoot cumplido, Intake enabled
+                intake.setVelocity(312*26);
+            } else {//Preshoot NO cumplido, Intake disabled
+                intake.setVelocity(0);
+            }
+
+
+        } else if (disparando && shootReset.seconds() >= 2.85) {//AutoIntake when preshoot
             intake.setVelocity(312 * 26);
-        } else {
+
+        } else {//else blocked
             intake.setPower(0);
         }
 
-        if (gamepad2.right_bumper){
-            flower.setPower(1);
+
+
+
+
+
+
+
+
+        if (gamepad2.leftBumperWasPressed()) {
+            Ramppos = false; // Cancela la secuencia del right_bumper si estaba activa
+            flowerAbierta = !flowerAbierta; // Invierte el estado actual (true <-> false)
+
+            if (flowerAbierta) {
+                Flower.setPosition(0.3); // Sale
+
+            } else {
+                Flower.setPosition(0.0); // Regresa
+
+            }
         }
-        else {
-            flower.setPower(0);
+
+// --- CONTROL DE RIGHT BUMPER (SECUENCIA TEMPORIZADA) ---
+        if (gamepad2.rightBumperWasPressed()) {
+            Flowertime.reset();
+            Ramppos = true;
+            flowerAbierta = false; // Sincroniza el estado para el próximo clic en left_bumper
         }
+
+        if (Ramppos) {
+            Flower.setPosition(0.0);
+
+            if (Flowertime.seconds() >= 0.5) {
+                //Ramp.setPosition(0.3);
+            }
+
+            if (Flowertime.seconds() >= 1.0) {
+                Ramppos = false;
+            }
+        }
+
+       if (gamepad2.left_bumper){
+           Flower.setPosition(1);
+                if (Flowertime.seconds()>=1) {
+                Flowertime.reset();
+                }
+            }
+
+            else {
+           Flower.setPosition(0.3);}
+
+        //if (gamepad2.right_bumper){
+         //   Flower.setPosition(0);
+         //   Flowertime.reset();
+          //  if (Flowertime.seconds()>=0.5){
+          //      Ramp.setPosition(0);
+          //      if (Flowertime.seconds()>=1) {
+           //         Flowertime.reset();
+           //     }
+            //}
+
+           // else {
+            //    Flower.setPosition(1);
+           // }
+      //  }
+
 
 
         //  telemetry.addData("RF Revs: ", getMotorRevsfromRF());
@@ -325,11 +439,15 @@ public class Albertorta extends OpMode {
         telemetry.addData("Nectar RPM", shooterNectar.getVelocity() * 60.0 / TICKS_POR_REV);
         telemetry.addData("Pollen Vel / Obj (ticks/s)", "%.0f / %.0f", shooterPollen.getVelocity(), velPollen);
         telemetry.addData("Nectar Vel / Obj (ticks/s)", "%.0f / %.0f", shooterNectar.getVelocity(), velNectar);
-        telemetry.addData("RF", RFpwr);
-        telemetry.addData("RB", RBpwr);
-        telemetry.addData("LF", LFpwr);
-        telemetry.addData("LB", LBpwr);
+        //telemetry.addData("RF", RFpwr);
+        //telemetry.addData("RB", RBpwr);
+        //telemetry.addData("LF", LFpwr);
+        //telemetry.addData("LB", LBpwr);
         telemetry.addData("Encoder", Encoder);
+        //telemetry.addData("Servo", Flower.getPosition());
+        //telemetry.addData("ServoP", Flowertime.seconds());
+        //telemetry.addData("Ramp", Ramppos);
+        telemetry.addData("Intake bloqueado por preShooter", IntakeblockbyShooter);
         telemetry.update();
 
 
