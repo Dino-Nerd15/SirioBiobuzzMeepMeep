@@ -210,7 +210,7 @@ public class TipParkHighBattery extends LinearOpMode {
                 .stopAndAdd(new ShootP())
                 .waitSeconds(3)
                 .stopAndAdd(new Intake())
-                .waitSeconds(3)
+                .waitSeconds(4)
                 .stopAndAdd(new StopShootP())
                 .stopAndAdd(new StopIntake())
                 //Parquear

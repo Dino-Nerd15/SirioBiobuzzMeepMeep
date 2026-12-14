@@ -43,7 +43,7 @@ public class Albertorta extends OpMode {
 
 
     public static double RPM_POLLEN = 4150;
-    public static double RPM_NECTAR = 4400;
+    public static double RPM_NECTAR = 4250;
 
     final double TICKS_POR_REV = 28;
     final double RPM_MAX_MOTOR = 6000;
@@ -323,12 +323,12 @@ public class Albertorta extends OpMode {
         //Intake
 
         //Activate/desactivate Intake blocker for PreShoot
-        if(gamepad2.right_trigger_pressed&&gamepad2.left_trigger_pressed){
-            if (IntakeblockbyShooter==true){
-           IntakeblockbyShooter=false;
-        } else if (IntakeblockbyShooter==false) {
-            IntakeblockbyShooter=true;
-        }}
+        //if(gamepad2.right_trigger_pressed&&gamepad2.left_trigger_pressed){
+        //    if (IntakeblockbyShooter==true){
+        //   IntakeblockbyShooter=false;
+       // } else if (IntakeblockbyShooter==false) {
+       //     IntakeblockbyShooter=true;
+       // }}
 
 
         if (gamepad2.dpad_down) {//Reversa
@@ -336,11 +336,11 @@ public class Albertorta extends OpMode {
             intake.setPower(-1);
             shootReset.reset();
 
-        } else if (gamepad2.dpad_up&&IntakeblockbyShooter==false) {//Intake normal y libre
+        } else if (gamepad2.dpad_up) {//Intake normal y libre
             intake.setVelocity(312 * 26);
             shootReset.reset();
 
-        }else if (gamepad2.dpad_up&&IntakeblockbyShooter==true){//Intake con block activado
+        }else if (gamepad2.dpad_up){//Intake con block activado
             if (shootReset.seconds() >= 2.85){//Preshoot cumplido, Intake enabled
                 intake.setVelocity(312*26);
             } else {//Preshoot NO cumplido, Intake disabled
